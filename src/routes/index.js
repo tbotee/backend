@@ -5,6 +5,7 @@ export default async function routes(fastify, options) {
     return 'pong\n';
   });
 
+  // Get all emails
   fastify.get('/emails', async function (request, reply) {
     try {
       const emails = await fastify.emailService.getAllEmails();
@@ -15,6 +16,7 @@ export default async function routes(fastify, options) {
     }
   });
 
+  // Get email by ID
   fastify.get('/emails/:id', {
     schema: emailSchemas.getEmail
   }, async function (request, reply) {

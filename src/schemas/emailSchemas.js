@@ -13,13 +13,19 @@ export const emailSchemas = {
           description: 'Recipient email address'
         },
         cc: { 
-          type: 'string', 
-          format: 'email',
+          anyOf: [
+            { type: "string", format: "email" },
+            { type: "string", maxLength: 0 },
+            { type: "null" }
+          ],
           description: 'CC email address (optional)'
         },
         bcc: { 
-          type: 'string', 
-          format: 'email',
+          anyOf: [
+            { type: "string", format: "email" }, 
+            { type: "string", maxLength: 0 },    
+            { type: "null" }                     
+          ],
           description: 'BCC email address (optional)'
         },
         subject: { 
@@ -46,12 +52,10 @@ export const emailSchemas = {
             properties: {
               id: { type: 'number' },
               to: { type: 'string' },
-              cc: { type: 'string' },
-              bcc: { type: 'string' },
+              cc: { type: ['string', 'null'] },
+              bcc: { type: ['string', 'null'] },
               subject: { type: 'string' },
-              body: { type: 'string' },
-              created_at: { type: 'string' },
-              updated_at: { type: 'string' }
+              body: { type: 'string' }
             }
           }
         }
@@ -61,7 +65,7 @@ export const emailSchemas = {
         properties: {
           success: { type: 'boolean' },
           error: { type: 'string' },
-          details: { type: 'array' }
+          message: { type: 'string' }
         }
       }
     }
@@ -85,12 +89,10 @@ export const emailSchemas = {
             properties: {
               id: { type: 'number' },
               to: { type: 'string' },
-              cc: { type: 'string' },
-              bcc: { type: 'string' },
+              cc: { type: ['string', 'null'] },
+              bcc: { type: ['string', 'null'] },
               subject: { type: 'string' },
-              body: { type: 'string' },
-              created_at: { type: 'string' },
-              updated_at: { type: 'string' }
+              body: { type: 'string' }
             }
           }
         }
