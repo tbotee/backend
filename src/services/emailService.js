@@ -20,6 +20,19 @@ class EmailService {
     
     return newEmail;
   }
+
+  validateEmailData(data) {
+    const errors = [];
+    
+    if (!data.to) errors.push('to field is required');
+    if (!data.subject) errors.push('subject field is required');
+    if (!data.body) errors.push('body field is required');
+    
+    return {
+      isValid: errors.length === 0,
+      errors
+    };
+  }
 }
 
 export default EmailService;

@@ -1,6 +1,3 @@
-/**
- * Email validation schemas
- */
 export const emailSchemas = {
   createEmail: {
     body: {
