@@ -33,12 +33,7 @@ export default async function routes(fastify, options) {
   });
 
   fastify.post('/emails', {
-    schema: emailSchemas.createEmail,
-    preHandler: function (request, reply, done) {
-      if (request.body.cc === '') request.body.cc = null;
-      if (request.body.bcc === '') request.body.bcc = null;
-      done();
-    }
+    schema: emailSchemas.createEmail
   }, async function (request, reply) {
     try {
       const newEmail = await fastify.emailService.createEmail(request.body);
@@ -47,38 +42,6 @@ export default async function routes(fastify, options) {
       fastify.log.error('Failed to create email');
       fastify.log.error(error);
       return reply.status(500).send({ success: false, error: 'Failed to create email' });
-    }
-  });
-
-  fastify.put('/emails/:id', async function (request, reply) {
-    try {
-      const email = await fastify.emailService.getEmailById(request.params.id);
-      if (!email) {
-        return reply.status(404).send({ success: false, error: 'Email not found' });
-      }
-      
-      const updatedEmail = await fastify.emailService.updateEmail(request.params.id, request.body);
-      return { success: true, data: updatedEmail };
-    } catch (error) {
-      fastify.log.error('Failed to update email');
-      fastify.log.error(error);
-      return reply.status(500).send({ success: false, error: 'Failed to update email' });
-    }
-  });
-
-  fastify.delete('/emails/:id', async function (request, reply) {
-    try {
-      const email = await fastify.emailService.getEmailById(request.params.id);
-      if (!email) {
-        return reply.status(404).send({ success: false, error: 'Email not found' });
-      }
-      
-      await fastify.emailService.deleteEmail(request.params.id);
-      return { success: true, message: 'Email deleted successfully' };
-    } catch (error) {
-      fastify.log.error('Failed to delete email');
-      fastify.log.error(error);
-      return reply.status(500).send({ success: false, error: 'Failed to delete email' });
     }
   });
 }
